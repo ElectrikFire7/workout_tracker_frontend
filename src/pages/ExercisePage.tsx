@@ -21,7 +21,14 @@ const ExercisePage = () => {
 	const [editName, setEditName] = useState('');
 	const [editTargetGroup, setEditTargetGroup] = useState('');
 
-	const targetGroups = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core', 'Cardio', 'Full Body'];
+	const targetGroups = ['BACK',
+    'CHEST',
+    'SHOULDER',
+    'BICEPS',
+    'TRICEPS',
+    'CORE',
+    'LEGS',
+    'CARDIO'];
 
 	useEffect(() => {
 		if (sessionId && exerciseId) {
@@ -33,7 +40,8 @@ const ExercisePage = () => {
 		if (!sessionId || !exerciseId) return;
 		setLoading(true);
 		try {
-			const data = await exerciseApi.getExerciseById(sessionId, exerciseId);
+			const data = await exerciseApi.getExerciseById(
+				exerciseId);
 			dispatch(setCurrentExercise(data));
 			setEditName(data.exerciseName);
 			setEditTargetGroup(data.targetGroup);
@@ -49,7 +57,8 @@ const ExercisePage = () => {
 		if (!sessionId || !exerciseId) return;
 		setCreateLoading(true);
 		try {
-			const updatedExercise = await exerciseApi.addWorkoutSet(sessionId, exerciseId, { reps, weight });
+			const addedSet = await exerciseApi.addWorkoutSet({ reps, weight, exerciseId: parseInt(exerciseId) });
+			const updatedExercise = await exerciseApi.getExerciseById(exerciseId);
 			dispatch(setCurrentExercise(updatedExercise));
 			setIsModalOpen(false);
 		} catch (err: any) {
@@ -62,7 +71,8 @@ const ExercisePage = () => {
 	const handleUpdateSet = async (setId: string, reps: number, weight: number) => {
 		if (!sessionId || !exerciseId) return;
 		try {
-			const updatedExercise = await exerciseApi.updateWorkoutSet(sessionId, exerciseId, setId, { reps, weight });
+			const updatedSet = await exerciseApi.updateWorkoutSet(setId, { reps, weight });
+			const updatedExercise = await exerciseApi.getExerciseById(exerciseId);
 			dispatch(setCurrentExercise(updatedExercise));
 		} catch (err: any) {
 			alert(err.response?.data?.message || 'Failed to update set');
@@ -72,7 +82,8 @@ const ExercisePage = () => {
 	const handleDeleteSet = async (setId: string) => {
 		if (!sessionId || !exerciseId) return;
 		try {
-			const updatedExercise = await exerciseApi.deleteWorkoutSet(sessionId, exerciseId, setId);
+			const deletedSet = await exerciseApi.deleteWorkoutSet(setId);
+			const updatedExercise = await exerciseApi.getExerciseById(exerciseId);
 			dispatch(setCurrentExercise(updatedExercise));
 		} catch (err: any) {
 			alert(err.response?.data?.message || 'Failed to delete set');
@@ -80,15 +91,13 @@ const ExercisePage = () => {
 	};
 
 	const handleUpdateExercise = async () => {
-		if (!sessionId || !exerciseId) return;
+		if (!exerciseId) return;
 		try {
-			const updated = await exerciseApi.updateExercise(sessionId, exerciseId, {
+			const updated = await exerciseApi.updateExercise(exerciseId, {
 				exerciseName: editName,
 				targetGroup: editTargetGroup,
 			});
 			dispatch(setCurrentExercise(updated));
-			const updatedSession = await sessionApi.getSessionById(sessionId);
-			dispatch(setCurrentSession(updatedSession));
 			setIsEditing(false);
 		} catch (err: any) {
 			alert(err.response?.data?.message || 'Failed to update exercise');
@@ -101,7 +110,7 @@ const ExercisePage = () => {
 			return;
 		}
 		try {
-			await exerciseApi.deleteExercise(sessionId, exerciseId);
+			await exerciseApi.deleteExercise( exerciseId);
 			navigate(`/session/${sessionId}`);
 		} catch (err: any) {
 			alert(err.response?.data?.message || 'Failed to delete exercise');

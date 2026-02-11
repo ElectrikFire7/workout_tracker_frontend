@@ -8,20 +8,27 @@ export interface WorkoutSet {
 	id?: string;
 	reps: number;
 	weight: number;
+	exerciseId?: number;
 }
 
 export interface Exercise {
-	id?: string;
+	id?: number;
 	exerciseName: string;
 	targetGroup: string;
+	sessionId?: number;
 	workoutSets: WorkoutSet[];
 }
 
 export interface Session {
-	id?: string;
+	id?: number;
 	date: string;
 	duration: number;
 	exercises: Exercise[];
+}
+
+export interface CreateSession{
+	day: string;
+	duration: number;
 }
 
 export interface LoginRequest {
@@ -31,7 +38,7 @@ export interface LoginRequest {
 
 export interface RegisterRequest {
 	username: string;
-	email: string;
+	emailId: string;
 	password: string;
 }
 

@@ -1,9 +1,9 @@
 import axiosInstance from './axiosConfig';
-import { Session } from '../types';
+import { CreateSession, Session } from '../types';
 
 export const sessionApi = {
 	getAllSessions: async (): Promise<Session[]> => {
-		const response = await axiosInstance.get<Session[]>('/sessions');
+		const response = await axiosInstance.get<Session[]>('/sessions/list');
 		return response.data;
 	},
 
@@ -12,17 +12,17 @@ export const sessionApi = {
 		return response.data;
 	},
 
-	createSession: async (session: Partial<Session>): Promise<Session> => {
+	createSession: async (session: Partial<CreateSession>): Promise<Session> => {
 		const response = await axiosInstance.post<Session>('/sessions', session);
 		return response.data;
 	},
 
 	updateSession: async (id: string, session: Partial<Session>): Promise<Session> => {
-		const response = await axiosInstance.put<Session>(`/sessions/${id}`, session);
+		const response = await axiosInstance.patch<Session>(`/sessions/update/${id}`, session);
 		return response.data;
 	},
 
 	deleteSession: async (id: string): Promise<void> => {
-		await axiosInstance.delete(`/sessions/${id}`);
+		await axiosInstance.delete(`/sessions/delete/${id}`);
 	},
 };

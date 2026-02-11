@@ -11,7 +11,14 @@ const CreateExerciseModal = ({ isOpen, onClose, onSubmit, loading = false }: Cre
 	const [exerciseName, setExerciseName] = useState('');
 	const [targetGroup, setTargetGroup] = useState('');
 
-	const targetGroups = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core', 'Cardio', 'Full Body'];
+	const targetGroups = ['BACK',
+    'CHEST',
+    'SHOULDER',
+    'BICEPS',
+    'TRICEPS',
+    'CORE',
+    'LEGS',
+    'CARDIO'];
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();

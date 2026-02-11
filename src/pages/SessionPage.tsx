@@ -32,8 +32,7 @@ const SessionPage = () => {
 		try {
 			const data = await sessionApi.getSessionById(sessionId);
 			dispatch(setCurrentSession(data));
-			setEditDate(data.date.split('T')[0]);
-			setEditDuration(data.duration.toString());
+			console.log('Loaded session:', data);
 		} catch (err: any) {
 			alert(err.response?.data?.message || 'Failed to load session');
 			navigate('/');
@@ -46,10 +45,10 @@ const SessionPage = () => {
 		if (!sessionId) return;
 		setCreateLoading(true);
 		try {
-			const newExercise = await exerciseApi.createExercise(sessionId, {
+			const newExercise = await exerciseApi.createExercise({
 				exerciseName,
 				targetGroup,
-				workoutSets: [],
+				sessionId: parseInt(sessionId),
 			});
 			const updatedSession = await sessionApi.getSessionById(sessionId);
 			dispatch(setCurrentSession(updatedSession));
@@ -68,6 +67,7 @@ const SessionPage = () => {
 				date: editDate,
 				duration: parseInt(editDuration),
 			});
+			console.log('Updated session:', updated);
 			dispatch(updateSession(updated));
 			dispatch(setCurrentSession(updated));
 			setIsEditing(false);
@@ -167,7 +167,7 @@ const SessionPage = () => {
 					:	<>
 							<div className='flex justify-between items-start mb-4'>
 								<div>
-									<h2 className='text-xl font-bold text-gray-800'>{formatDate(currentSession.date)}</h2>
+									<h2 className='text-xl font-bold text-gray-800'>{formatDate(currentSession.day)}</h2>
 									<p className='text-gray-600 mt-1'>Duration: {currentSession.duration} minutes</p>
 								</div>
 								<div className='flex gap-2'>

@@ -6,7 +6,7 @@ import { authApi } from '../../api/authApi';
 
 const RegisterForm = () => {
 	const [username, setUsername] = useState('');
-	const [email, setEmail] = useState('');
+	const [emailId, setEmail] = useState('');
 	const [password, setPassword] = useState('');
 	const [confirmPassword, setConfirmPassword] = useState('');
 	const [error, setError] = useState('');
@@ -31,7 +31,7 @@ const RegisterForm = () => {
 		setLoading(true);
 
 		try {
-			const response = await authApi.register({ username, email, password });
+			const response = await authApi.register({ username, emailId, password });
 			dispatch(setCredentials(response));
 			navigate('/');
 		} catch (err: any) {
@@ -59,13 +59,13 @@ const RegisterForm = () => {
 			</div>
 
 			<div>
-				<label htmlFor='email' className='block text-sm font-medium text-gray-700 mb-1'>
+				<label htmlFor='emailId' className='block text-sm font-medium text-gray-700 mb-1'>
 					Email
 				</label>
 				<input
-					id='email'
+					id='emailId'
 					type='email'
-					value={email}
+					value={emailId}
 					onChange={(e) => setEmail(e.target.value)}
 					className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-base'
 					required

@@ -5,13 +5,21 @@ import { sessionApi } from '../api/sessionApi';
 import Layout from '../components/layout/Layout';
 import SessionCard from '../components/session/SessionCard';
 import CreateSessionModal from '../components/session/CreateSessionModal';
+import { logout } from '../store/slices/authSlice';
+import { useNavigate } from 'react-router-dom';
 
 const UserHomePage = () => {
 	const dispatch = useAppDispatch();
+	const navigate = useNavigate();
 	const { sessions, loading, error } = useAppSelector((state) => state.session);
 	const user = useAppSelector((state) => state.auth.user);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [createLoading, setCreateLoading] = useState(false);
+
+	const handleLogout = () => {
+        dispatch(logout()); 
+        navigate('/login'); 
+    };
 
 	useEffect(() => {
 		loadSessions();
@@ -27,10 +35,10 @@ const UserHomePage = () => {
 		}
 	};
 
-	const handleCreateSession = async (date: string, duration: number) => {
+	const handleCreateSession = async (day: string, duration: number) => {
 		setCreateLoading(true);
 		try {
-			const newSession = await sessionApi.createSession({ date, duration, exercises: [] });
+			const newSession = await sessionApi.createSession({ day, duration });
 			dispatch(addSession(newSession));
 			setIsModalOpen(false);
 		} catch (err: any) {
@@ -48,6 +56,12 @@ const UserHomePage = () => {
 						<h2 className='text-2xl font-bold text-gray-800'>Your Workouts</h2>
 						<p className='text-gray-600 text-sm mt-1'>{sessions.length} sessions recorded</p>
 					</div>
+					<button 
+                        onClick={handleLogout}
+                        className='px-4 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors border border-red-200'
+                    >
+                        Logout
+                    </button>
 				</div>
 
 				{error && <div className='bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4'>{error}</div>}

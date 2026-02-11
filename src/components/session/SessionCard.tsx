@@ -10,8 +10,9 @@ const SessionCard = ({ session }: SessionCardProps) => {
 
 	const formatDate = (dateString: string) => {
 		const date = new Date(dateString);
+		console.log('Original date string:', dateString);
+		console.log('Parsed date object:', date);
 		return date.toLocaleDateString('en-US', {
-			weekday: 'short',
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
@@ -34,7 +35,7 @@ const SessionCard = ({ session }: SessionCardProps) => {
 		>
 			<div className='flex justify-between items-start mb-3'>
 				<div>
-					<h3 className='text-lg font-semibold text-gray-800'>{formatDate(session.date)}</h3>
+					<h3 className='text-lg font-semibold text-gray-800'>{formatDate(session.day)}</h3>
 					<p className='text-sm text-gray-500 mt-1'>Duration: {formatDuration(session.duration)}</p>
 				</div>
 				<div className='bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium'>{session.exercises?.length || 0} exercises</div>
